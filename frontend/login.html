@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login | Inventory ERP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    .login-card {
+      background: #fff;
+      width: 360px;
+      padding: 35px 30px;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-card h4 {
+      text-align: center;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .login-card p {
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .form-control {
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .btn-login {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      padding: 10px;
+    }
+
+    .btn-login:hover {
+      opacity: 0.9;
+    }
+
+    /* Loader overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .popup {
+      background: #fff;
+      padding: 30px;
+      border-radius: 14px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      animation: scaleIn 0.4s ease;
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .spinner-border {
+      width: 3rem;
+      height: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .popup h5 {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="login-card">
+  <h4>Inventory ERP</h4>
+  <p>HAM Software Solutions</p>
+
+  <div class="mb-3">
+    <input id="user" class="form-control" placeholder="Username">
+  </div>
+
+  <div class="mb-3">
+    <input id="pass" type="password" class="form-control" placeholder="Password">
+  </div>
+
+  <button class="btn btn-login w-100" onclick="login()">
+    <i class="fas fa-sign-in-alt"></i> Login
+  </button>
+</div>
+
+<!-- LOADING / WELCOME POPUP -->
+<div class="overlay" id="overlay">
+  <div class="popup">
+    <div class="spinner-border text-primary" role="status"></div>
+    <h5 id="welcomeText">Logging in...</h5>
+  </div>
+</div>
+
+<script>
+async function login() {
+  const u = user.value.trim();
+  const p = pass.value.trim();
+
+  if (!u || !p) {
+    alert("Username & password required");
+    return;
+  }
+
+  try {
+    const overlay = document.getElementById("overlay");
+    const welcomeText = document.getElementById("welcomeText");
+
+    overlay.style.display = "flex";
+    welcomeText.innerText = "Authenticating...";
+
+    const res = await window.electronAPI.login(u, p);
+
+    if (!res) {
+      overlay.style.display = "none";
+      alert("Invalid username or password");
+      return;
+    }
+
+    // 🎉 Role based welcome
+    welcomeText.innerText = `Welcome ${res.username} (${res.role})`;
+
+    setTimeout(() => {
+      location.href = "dashboard.html";
+    }, 1500);
+
+  } catch (e) {
+    console.error(e);
+    document.getElementById("overlay").style.display = "none";
+    alert("Login failed");
+  }
+}
+</script>
+
+</body>
+</html>

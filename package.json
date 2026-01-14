@@ -1,0 +1,27 @@
+{
+  "name": "universal-inventory-system",
+  "version": "1.0.0",
+  "description": "Universal Inventory System Desktop App",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [
+    "inventory",
+    "pos",
+    "erp",
+    "electron"
+  ],
+  "author": "Abdul Mueed",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^39.2.7"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "exceljs": "^4.4.0",
+    "mongoose": "^9.1.2",
+    "pdfkit": "^0.17.2"
+  }
+}
